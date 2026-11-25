@@ -1,0 +1,14 @@
+{
+  "name": "condopass-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "setup:certificate": "node scripts\\create-certificate.js"
+  },
+  "dependencies": {
+    "selfsigned": "^3.0.1",
+    "ws": "^8.18.3"
+  }
+}

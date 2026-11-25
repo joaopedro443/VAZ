@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0f172a;
+    color: #f8fafc;
+    overflow-x: hidden;
+}
+
+main,
+section,
+form,
+label {
+    min-width: 0;
+}
+
+input,
+textarea,
+select {
+    max-width: 100%;
+}
+
+.access-row-button {
+    min-height: 44px;
+    flex-shrink: 0;
+}
+
+.glass-panel {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@keyframes scanline {
+    0% { top: 0%; }
+    50% { top: 100%; }
+    100% { top: 0%; }
+}
+
+.scan-line {
+    animation: scanline 2.5s linear infinite;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+@media (max-width: 640px) {
+    input,
+    textarea,
+    select {
+        min-height: 44px;
+        font-size: 16px !important;
+    }
+
+    .access-row {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .access-row > div:first-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .access-row-button {
+        width: 100%;
+    }
+}

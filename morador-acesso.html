@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CondoPass - Acesso do morador</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/condopass.css">
+    <script src="js/condopass.js" defer></script>
+</head>
+<body data-auth-role="morador" class="min-h-screen flex items-start sm:items-center justify-center p-4 py-6">
+    <main class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-2xl space-y-5">
+        <a href="index.html" class="text-xs text-slate-400 hover:text-white">← Escolher outro acesso</a>
+        <header class="text-center">
+            <div class="inline-flex bg-indigo-600/20 p-3 rounded-2xl text-indigo-400 mb-2"><i data-lucide="house" class="w-7 h-7"></i></div>
+            <h1 class="text-xl font-extrabold text-white">Acesso do morador</h1>
+            <p class="text-xs text-slate-400 mt-1">Entre ou cadastre-se com o código fornecido pelo condomínio.</p>
+        </header>
+        <div class="grid grid-cols-2 gap-1 p-1 bg-slate-950 rounded-xl border border-slate-800 text-xs font-semibold">
+            <button type="button" onclick="showAuthMode('login')" class="auth-mode-button py-2 rounded-lg bg-indigo-600 text-white">Entrar</button>
+            <button type="button" onclick="showAuthMode('register')" class="auth-mode-button py-2 rounded-lg text-slate-400">Cadastrar</button>
+        </div>
+
+        <section id="login-panel">
+            <form id="form-login" onsubmit="handleLogin(event)" class="space-y-3">
+                <label class="block text-xs text-slate-300">E-mail
+                    <input name="email" type="email" required autocomplete="username" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-3 text-xs text-white outline-none focus:border-indigo-500">
+                </label>
+                <label class="block text-xs text-slate-300">Senha
+                    <input name="password" type="password" required autocomplete="current-password" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-3 text-xs text-white outline-none focus:border-indigo-500">
+                </label>
+                <button class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-xl text-xs">Entrar como morador</button>
+            </form>
+        </section>
+
+        <section id="register-panel" class="hidden">
+            <form id="form-register" onsubmit="registerResident(event)" class="space-y-3">
+                <label class="block text-xs text-slate-300">Código do condomínio
+                    <input name="inviteCode" required maxlength="5" minlength="5" autocomplete="off" placeholder="M4K8Q" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white uppercase">
+                </label>
+                <p class="-mt-2 text-[10px] text-slate-500">Copie os 5 caracteres da seção “Moradores” na Portaria. Bloco e unidade são informados no campo abaixo.</p>
+                <label class="block text-xs text-slate-300">Nome completo
+                    <input name="name" required autocomplete="name" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white">
+                </label>
+                <label class="block text-xs text-slate-300">Bloco e unidade
+                    <input name="unit" required placeholder="Ex.: Bloco A, 402" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white">
+                </label>
+                <label class="block text-xs text-slate-300">E-mail
+                    <input name="email" type="email" required autocomplete="email" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white">
+                </label>
+                <label class="block text-xs text-slate-300">Senha (mínimo 8 caracteres)
+                    <input name="password" type="password" required minlength="8" autocomplete="new-password" class="mt-1 w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white">
+                </label>
+                <button class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-xl text-xs">Criar conta de morador</button>
+            </form>
+        </section>
+        <p id="auth-feedback" role="status" class="hidden rounded-xl p-3 text-xs"></p>
+    </main>
+</body>
+</html>
