@@ -1,25 +1,36 @@
 # CondoPass
 
-## Cadastro simples neste aparelho
+Aplicação React com Vite, publicada como site estático no Vercel e usando Supabase para autenticação, banco de dados e comunicação em tempo real.
 
-Abra `index.html` no navegador (ou use a extensão Live Server) e cadastre condomínio, portaria, morador e visitante sem iniciar um servidor. Contas, convites e acessos ficam salvos no armazenamento local do navegador.
+## Configuração do Supabase
 
-Esse modo é local: os dados não são compartilhados entre aparelhos, e chat/ligação entre dispositivos ficam indisponíveis.
+1. Crie um projeto no Supabase.
+2. Em um projeto Supabase novo, execute uma única vez no **SQL Editor** o arquivo `supabase/migrations/202612020001_condopass.sql`.
+3. Em **Authentication → Sign In / Providers → Email**, mantenha o provedor de e-mail ativo. Para permitir acesso logo após o cadastro, desative a confirmação de e-mail.
+4. Copie a URL do projeto e a chave **Publishable** (ou a chave legada `anon`). Nunca use a chave `secret` ou `service_role` no front-end.
 
-## Ativar chat e chamadas entre aparelhos
+## Rodar localmente
 
-Para compartilhar cadastros e usar a comunicação em tempo real, o servidor precisa estar ativo **antes** do cadastro. No PowerShell, entre nesta pasta (`VAZ`) e execute:
+Copie `.env.example` para `.env`, preencha os valores do Supabase e execute:
 
 ```powershell
 npm.cmd install
-if (-not (Test-Path 'certs\server-cert.pem') -or -not (Test-Path 'certs\server-key.pem')) {
-    npm.cmd run setup:certificate -- --force
-}
-npm.cmd start
+npm.cmd run dev
 ```
 
-Abra o endereço HTTPS mostrado pelo servidor em todos os aparelhos da mesma rede Wi-Fi. Nesse modo, não abra `index.html` por `file://` nem use o Live Server; faça o cadastro pelo endereço HTTPS do servidor. Permita o Node.js no Firewall do Windows, se solicitado.
+O Vite informará o endereço local. Para testar chamadas de áudio, use um endereço HTTPS e permita o acesso ao microfone. Algumas redes exigem um servidor TURN para estabelecer chamadas.
 
-O morador inicia a ligação pelo painel; um operador conectado pode atendê-la. Chamadas usam o microfone e precisam de certificado confiável em cada aparelho. Copie `certs/server-cert.pem` para cada celular/computador e instale-o como certificado confiável. Se o IP do computador mudar, gere outro com `npm.cmd run setup:certificate -- --force` e reinstale-o.
+## Publicar no Vercel
 
-O servidor guarda códigos de condomínio e mensagens em `data/condopass.json`. Esses dados e certificados são locais e não devem ser publicados. Esta versão é um protótipo para rede local; uso público exige hospedagem HTTPS confiável e autenticação validada no servidor.
+Importe o repositório no Vercel. A configuração `vercel.json` usa `npm run build` e publica a pasta `dist`; as rotas do React são reescritas para `index.html`.
+
+Em **Settings → Environment Variables**, cadastre:
+
+- `VITE_SUPABASE_URL`: URL do projeto Supabase.
+- `VITE_SUPABASE_ANON_KEY`: chave Publishable (ou a chave legada `anon`).
+
+Use os ambientes desejados (Production e Preview) e faça um novo deploy após salvar. Não envie o arquivo `.env` ao GitHub.
+
+## Recursos e dados existentes
+
+O React usa Auth, tabelas com RLS, mensagens em tempo real e sinalização de chamadas WebRTC no Supabase. Contas e passes da versão anterior, que ficavam no `localStorage`, não são migrados automaticamente; contas devem ser recriadas no novo sistema.

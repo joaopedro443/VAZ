@@ -1,3 +1,7 @@
 node_modules/
 data/condopass.json
 certs/
+.env
+.env.*
+!.env.example
+dist/
